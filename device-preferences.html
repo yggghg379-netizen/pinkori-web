@@ -511,6 +511,74 @@
   <link rel="icon" type="image/png" href="https://pinkori-cdn.vercel.app/logopinkori.png" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="https://pinkori-cdn.vercel.app/logopinkori.png">
   <link rel="apple-touch-icon" href="https://pinkori-cdn.vercel.app/logopinkori.png">
+
+<style id="pinkori-device-preferences-desktop-layout">
+@media (min-width: 900px) {
+  html, body { min-height: 100%; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: 68px;
+    padding: 0 42px;
+    justify-content: flex-start;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .header-left { width: 54px; flex: 0 0 54px; }
+  .header-title {
+    flex: 1;
+    text-align: left;
+    font-size: 22px;
+    padding-left: 18px;
+  }
+  .header-right { width: 54px; }
+  .content {
+    width: min(100% - 100px, 1180px);
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 34px 0 70px;
+  }
+  .section-title { font-size: 22px; margin-bottom: 8px; }
+  .section-desc { max-width: 760px; font-size: 14px; margin-bottom: 18px; }
+  .custom-select-container { width: min(100%, 560px); margin-bottom: 34px; }
+  .select-trigger { min-height: 54px; padding: 16px 18px; }
+  .category-tabs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 4px 0 22px;
+  }
+  .category-tabs .tab-pill {
+    min-width: 112px;
+    padding: 12px 20px;
+    border-radius: 10px;
+  }
+  .themes-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+  }
+  .themes-grid .theme-card {
+    min-height: 174px;
+    padding: 22px 16px;
+    border-radius: 14px;
+  }
+  .bottom-nav {
+    display: none !important;
+  }
+}
+@media (min-width: 900px) and (max-width: 1100px) {
+  .content { width: calc(100% - 64px); }
+  .themes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+</style>
 </head>
 <body>
 
