@@ -1466,7 +1466,7 @@ function startPinkoriBanMonitor(token){
    if(result.banned){const verifiedBan={...(result.ban||{}),discordId:serverDiscordId};localStorage.setItem(PINKORI_BAN_CACHE_KEY,JSON.stringify(verifiedBan));lockPinkoriBanScreen(verifiedBan,false);clearInterval(window.pinkoriBanMonitor);}
    else {const savedBan=readPinkoriBanCache();if(savedBan&&(!savedBan.discordId||String(savedBan.discordId)!==String(result.discordId||""))){localStorage.setItem("pinkoriBanLocked","1");showPinkoriBanScreen(savedBan,false,false);}else{localStorage.removeItem(PINKORI_BAN_CACHE_KEY);localStorage.removeItem("pinkoriBanLocked");localStorage.setItem("pinkoriBanVerifiedDiscordId",serverDiscordId);hidePinkoriBanScreen();}}
   }catch(error){console.error("PINKORI moderation monitor failed:",error);const saved=readPinkoriBanCache();if(saved){localStorage.setItem("pinkoriBanLocked","1");showPinkoriBanScreen(saved,false,false);}else showPinkoriBanScreen(null,false,true);clearInterval(window.pinkoriBanMonitor);}
- },30000);
+ },5000);
 }
 
 document.getElementById("pinkoriBanRetry")?.addEventListener("click",()=>{const token=localStorage.getItem("pinkoriApiToken");if(token)verifyPinkoriBan(token);});
