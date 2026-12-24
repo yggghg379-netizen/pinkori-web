@@ -707,6 +707,48 @@ button,a,[role="button"]{-webkit-tap-highlight-color:transparent;touch-action:ma
   <link rel="icon" type="image/png" sizes="32x32" href="https://pinkori-cdn.vercel.app/logopinkori.png">
   <link rel="apple-touch-icon" href="https://pinkori-cdn.vercel.app/logopinkori.png">
 <style id="pinkori-blue-accent-lock">:root{--pinkori-accent:#3366ff!important;--accent:#3366ff!important;--accent-color:#3366ff!important}button.primary,.btn-primary,.active,.selected,[aria-pressed="true"]{--pinkori-accent:#3366ff}</style>
+<style id="pinkori-ban-dark-theme">
+#pinkoriBanScreen{
+ background:rgba(7,9,14,.88)!important;
+ color:#f1f3f7!important;
+ backdrop-filter:blur(8px);
+ -webkit-backdrop-filter:blur(8px);
+ padding:24px;
+}
+#pinkoriBanScreen .ban-card{
+ width:min(640px,100%)!important;
+ padding:30px!important;
+ background:#18191c!important;
+ color:#f1f3f7!important;
+ border:1px solid #30343d!important;
+ border-radius:16px!important;
+ text-align:left!important;
+ box-shadow:0 24px 80px rgba(0,0,0,.55)!important;
+}
+#pinkoriBanScreen h1{color:#f4f6fb!important;font-size:25px!important;line-height:1.25}
+#pinkoriBanScreen p{color:#b4bbc7!important;line-height:1.6}
+#pinkoriBanScreen .ban-label{color:#8eaaff!important;letter-spacing:.15em}
+#pinkoriBanScreen .ban-user-pill{background:#20242c!important;border:1px solid #343b49!important;color:#cbd3e0!important;border-radius:9px!important;padding:7px 11px!important}
+#pinkoriBanScreen .ban-user-pill strong{color:#fff!important}
+#pinkoriBanScreen .ban-meta{padding:14px 15px;background:#1c1e22;border:1px solid #2b3039;border-radius:10px;color:#d4d9e2}
+#pinkoriBanScreen .ban-meta b{color:#f1f3f7}
+#pinkoriBanScreen .ban-reason{background:#20232a!important;border:1px solid #343b48!important;border-radius:10px!important;color:#dce2ec!important;padding:15px!important}
+#pinkoriBanScreen .ban-reason b{color:#fff}
+#pinkoriBanScreen #pinkoriBanExpiry{padding:10px 12px;background:#1d2944;border:1px solid #304a7d;border-radius:9px;color:#c8d7ff!important}
+#pinkoriBanScreen .ban-appeal{background:#1c2332!important;border-left:3px solid #3366ff!important;border-radius:0 9px 9px 0;color:#c4ccda!important;padding:12px 14px!important}
+#pinkoriBanScreen a{color:#83a4ff!important}
+#pinkoriBanScreen button{background:#315dcc!important;border:1px solid #4774e5!important;color:#fff!important;border-radius:9px!important;padding:11px 18px!important;font-weight:650}
+#pinkoriBanScreen button:hover{background:#3b6de0!important}
+@media(max-width:768px){
+ #pinkoriBanScreen{align-items:flex-start!important;padding:max(14px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom))!important}
+ #pinkoriBanScreen .ban-card{width:100%!important;max-width:620px!important;max-height:calc(100dvh - 28px)!important;overflow-y:auto!important;padding:22px 18px!important;margin:auto!important;border-radius:14px!important}
+ #pinkoriBanScreen h1{font-size:21px!important}
+ #pinkoriBanScreen .ban-meta{font-size:13px;padding:12px}
+ #pinkoriBanScreen .ban-reason{padding:12px!important}
+ #pinkoriBanScreen button{width:100%;min-height:44px}
+}
+@media(max-width:380px){#pinkoriBanScreen .ban-card{padding:18px 14px!important}#pinkoriBanScreen h1{font-size:19px!important}}
+</style>
 </head>
 <body>
 <div id="pinkoriBanScreen" role="dialog" aria-modal="true"><div class="ban-card"><div class="ban-label">PINKORI ACCOUNT MODERATION</div><div class="ban-user-pill">Account: <strong id="pinkoriBanUsername">—</strong></div><h1 id="pinkoriBanTitle">Checking account status</h1><p id="pinkoriBanDescription">Please wait while your account status is verified.</p><div class="ban-meta"><div><b>Review date:</b> <span id="pinkoriBanDate">—</span></div><div><b>Moderator note:</b> <span id="pinkoriBanNote">—</span></div></div><div class="ban-reason" id="pinkoriBanReason" style="display:none"><div><b>Reason:</b> <span id="pinkoriBanReasonText"></span></div><div id="pinkoriBanEvidenceRow"><b>Offensive item:</b> <span id="pinkoriBanEvidence"></span></div></div><p id="pinkoriBanExpiry"></p><p class="ban-appeal">If you believe this moderation action was issued by mistake, contact <a id="pinkoriBanSupport" href="https://pinkori.vercel.app/" target="_blank" rel="noopener">PINKORI Support</a>.</p><button id="pinkoriBanRetry" type="button" style="display:none">Check Again</button></div></div>
