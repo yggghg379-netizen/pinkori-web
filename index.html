@@ -1393,6 +1393,22 @@ function readPinkoriBanCache(){try{return JSON.parse(localStorage.getItem(PINKOR
 function getPinkoriDiscordIdentity(){
  try{const account=JSON.parse(localStorage.getItem("pinkoriDiscordAccount")||"null");return String(account?.discordId||"").trim();}catch(_){return "";}
 }
+function forceDeletedPinkoriAccountLogout(){
+ try{
+  ["pinkoriSession","pinkoriAuthMethod","pinkoriDiscordAccount","pinkoriApiToken","pinkoriBanVerifiedDiscordId","pinkoriBanLocked","pinkoriModerationBanCache"].forEach(key=>localStorage.removeItem(key));
+  for(let i=localStorage.length-1;i>=0;i--){const key=localStorage.key(i);if(key&&/theme/i.test(key))localStorage.removeItem(key);}
+ }catch(_){}
+ if(window.pinkoriBanMonitor){clearInterval(window.pinkoriBanMonitor);window.pinkoriBanMonitor=null;}
+ if(typeof homeAppLoaded!=="undefined")homeAppLoaded=false;
+ document.documentElement.style.colorScheme="dark";
+ document.documentElement.style.background="#121212";
+ document.body.style.background="#121212";
+ const banScreen=document.getElementById("pinkoriBanScreen");if(banScreen)banScreen.style.display="none";
+ if(typeof loginPasswordInput!=="undefined"&&loginPasswordInput)loginPasswordInput.value="";
+ if(typeof loginUsernameInput!=="undefined"&&loginUsernameInput)loginUsernameInput.value="";
+ if(typeof updateLoginButton==="function")updateLoginButton();
+ if(typeof showScreen==="function")showScreen("main");
+}
 function lockPinkoriBanScreen(ban,failed=false){
  localStorage.setItem("pinkoriBanLocked","1");
  localStorage.removeItem("pinkoriBanVerifiedDiscordId");
@@ -1410,6 +1426,7 @@ async function verifyPinkoriBan(token){
   const response=await fetch("https://pinkori-id.vercel.app/api/moderation/status",{method:"GET",cache:"no-store",headers:{Authorization:"Bearer "+token}});
   const result=await response.json().catch(()=>({}));
   if(response.status===401){
+   if(result.code==="ACCOUNT_DELETED"){forceDeletedPinkoriAccountLogout();return false;}
    const saved=readPinkoriBanCache();
    if(saved){localStorage.setItem("pinkoriBanLocked","1");showPinkoriBanScreen(saved,false,false);}
    else{const screen=document.getElementById("pinkoriBanScreen");if(screen)screen.style.display="none";}
@@ -1441,7 +1458,7 @@ function startPinkoriBanMonitor(token){
   try{
    const response=await fetch("https://pinkori-id.vercel.app/api/moderation/status",{cache:"no-store",headers:{Authorization:"Bearer "+token}});
    const result=await response.json().catch(()=>({}));
-   if(response.status===401){const saved=readPinkoriBanCache();if(saved){localStorage.setItem("pinkoriBanLocked","1");showPinkoriBanScreen(saved,false,false);}else showPinkoriBanScreen(null,false,true);clearInterval(window.pinkoriBanMonitor);return;}
+   if(response.status===401){if(result.code==="ACCOUNT_DELETED"){forceDeletedPinkoriAccountLogout();clearInterval(window.pinkoriBanMonitor);return;}const saved=readPinkoriBanCache();if(saved){localStorage.setItem("pinkoriBanLocked","1");showPinkoriBanScreen(saved,false,false);}else showPinkoriBanScreen(null,false,true);clearInterval(window.pinkoriBanMonitor);return;}
    if(!response.ok)throw new Error(result.error||"Status check failed");
    const expectedDiscordId=getPinkoriDiscordIdentity();
    const serverDiscordId=String(result.discordId||result.ban?.discordId||"").trim();
