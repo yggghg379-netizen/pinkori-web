@@ -1423,7 +1423,7 @@ async function verifyPinkoriBan(token){
  if(!expectedDiscordId){lockPinkoriBanScreen(cachedBan,true);return false;}
  if(cachedBan){localStorage.setItem("pinkoriBanLocked","1");showPinkoriBanScreen(cachedBan,false,false);}else{const screen=document.getElementById("pinkoriBanScreen");if(screen)screen.style.display="none";}
  try{
-  const response=await fetch("https://pinkori-id.vercel.app/api/moderation/status",{method:"GET",cache:"no-store",headers:{Authorization:"Bearer "+token}});
+  const response=await fetch("https://pinkori-id.vercel.app/api/moderation/status",{method:"GET",cache:"no-store",headers:{Authorization:"Bearer "+token,"X-PINKORI-Discord-ID":getPinkoriDiscordIdentity()}});
   const result=await response.json().catch(()=>({}));
   if(response.status===401){
    if(result.code==="ACCOUNT_DELETED"){forceDeletedPinkoriAccountLogout();return false;}
