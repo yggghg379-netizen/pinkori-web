@@ -1256,6 +1256,11 @@ createAccountButton.addEventListener("click", async () => {
     createMessage.textContent = "Creating account…";
 
     try {
+        if (await isDeletedPinkoriUsername(username)) {
+            createMessage.textContent = "This account has been deleted and cannot be used.";
+            createAccountButton.disabled = false;
+            return;
+        }
         // Standard account registration is local to this client.
         // Quick Sign-in is a separate flow and must not be called here.
         const quickCodeHash = await hashQuickCode(username, createQuickCodeInput.value);
@@ -1286,7 +1291,7 @@ function updateLoginButton() {
 }
 loginUsernameInput.addEventListener("input", updateLoginButton);
 loginPasswordInput.addEventListener("input", updateLoginButton);
-document.getElementById("loginForm").addEventListener("submit", event => {
+document.getElementById("loginForm").addEventListener("submit", async event => {
     event.preventDefault();
     const username = loginUsernameInput.value.trim();
     const account = getAccounts()[username.toLowerCase()];
@@ -1294,6 +1299,18 @@ document.getElementById("loginForm").addEventListener("submit", event => {
         loginMessage.textContent = "Incorrect username or password.";
         loginUsernameInput.classList.add("invalid");
         loginPasswordInput.classList.add("invalid");
+        return;
+    }
+    try {
+        if (await isDeletedPinkoriUsername(username)) {
+            loginMessage.textContent = "This account has been deleted and cannot sign in.";
+            loginUsernameInput.classList.add("invalid");
+            loginPasswordInput.classList.add("invalid");
+            return;
+        }
+    } catch (error) {
+        console.error("PINKORI account status check failed:", error);
+        loginMessage.textContent = "Could not verify account status. Please try again.";
         return;
     }
     loginUsernameInput.classList.remove("invalid");
@@ -1390,6 +1407,19 @@ function showPinkoriBanScreen(ban,checking,failed){
 }
 const PINKORI_BAN_CACHE_KEY="pinkoriModerationBanCache";
 function readPinkoriBanCache(){try{return JSON.parse(localStorage.getItem(PINKORI_BAN_CACHE_KEY)||"null");}catch(_){return null;}}
+async function isDeletedPinkoriUsername(username){
+ const normalized=String(username||"").trim().toLowerCase();
+ if(!/^[a-z]{1,24}$/.test(normalized))return false;
+ const response=await fetch("https://pinkori-id.vercel.app/api/moderation/status",{
+  method:"GET",cache:"no-store",
+  headers:{"X-PINKORI-Username":normalized}
+ });
+ const result=await response.json().catch(()=>({}));
+ if(response.status===401&&result.code==="ACCOUNT_DELETED")return true;
+ if(response.status===401)return false;
+ if(!response.ok)throw new Error(result.error||"Could not verify account status.");
+ return false;
+}
 function getPinkoriDiscordIdentity(){
  try{const account=JSON.parse(localStorage.getItem("pinkoriDiscordAccount")||"null");return String(account?.discordId||"").trim();}catch(_){return "";}
 }
