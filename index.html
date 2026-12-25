@@ -1061,7 +1061,7 @@ window.addEventListener("message", event => {
 const PINKORI_URL = "https://pinkori-cdn.vercel.app/";
 
 function loadBackgroundPng(card, filename) {
-    const imageUrl = PINKORI_URL + filename;
+    const imageUrl = PINKORI_URL + "assets/" + filename;
     let retries = 0;
     const probe = new Image();
 
