@@ -2043,5 +2043,36 @@ if (new URLSearchParams(window.location.search).has("discord_code")) {
 })();
 </script>
 
+<script>
+(function(){
+  const PROFILE_URL="https://pinkori-id.vercel.app/api/discord/profile-refresh";
+  let busy=false;
+  async function syncPinkoriProfile(){
+    if(busy || localStorage.getItem("pinkoriAuthMethod")!=="discord")return;
+    const token=localStorage.getItem("pinkoriApiToken");
+    if(!token)return;
+    busy=true;
+    try{
+      const response=await fetch(PROFILE_URL,{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:"{}",cache:"no-store"});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok){
+        if(data.code==="ACCOUNT_DELETED"){
+          window.dispatchEvent(new CustomEvent("pinkori-account-deleted"));
+        }
+        return;
+      }
+      if(data.account){
+        localStorage.setItem("pinkoriDiscordAccount",JSON.stringify(data.account));
+        window.dispatchEvent(new CustomEvent("pinkori-profile-updated",{detail:data.account}));
+      }
+    }catch(error){console.warn("[PINKORI profile sync]",error);}
+    finally{busy=false;}
+  }
+  syncPinkoriProfile();
+  window.setInterval(syncPinkoriProfile,300000);
+  window.addEventListener("focus",syncPinkoriProfile);
+})();
+</script>
+
 </body>
 </html>
