@@ -2062,7 +2062,12 @@ if (new URLSearchParams(window.location.search).has("discord_code")) {
         return;
       }
       if(data.account){
+        let previous={};try{previous=JSON.parse(localStorage.getItem("pinkoriDiscordAccount")||"{}")||{};}catch(_){}
         localStorage.setItem("pinkoriDiscordAccount",JSON.stringify(data.account));
+        const id=String(data.account.discordId||"");
+        if(id){document.querySelectorAll("img").forEach(img=>{if(img.src.includes("/avatars/"+id+"/"))img.src=data.account.avatar?"https://cdn.discordapp.com/avatars/"+encodeURIComponent(id)+"/"+encodeURIComponent(data.account.avatar)+".png?size=128":"https://cdn.discordapp.com/embed/avatars/0.png";});}
+        const oldNames=new Set([previous.username,previous.discordUsername].filter(Boolean));
+        if(oldNames.size){document.querySelectorAll("h1,h2,h3,strong,b,span,div").forEach(node=>{if(node.children.length===0&&oldNames.has(node.textContent.trim()))node.textContent=data.account.username||data.account.discordUsername||node.textContent;});}
         window.dispatchEvent(new CustomEvent("pinkori-profile-updated",{detail:data.account}));
       }
     }catch(error){console.warn("[PINKORI profile sync]",error);}
